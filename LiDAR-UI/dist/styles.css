@@ -1,0 +1,29 @@
+* {box-sizing:border-box}
+:root {font:16px/1.3 "Trebuchet MS","Segoe UI",sans-serif;color:#fff;background:#000}
+body {margin:0;height:100dvh;padding:24px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;background:#000}
+header,.guide {display:flex;align-items:center;gap:12px}
+h1,h2,dl,dd {margin:0}
+h1 {font-size:clamp(20px,2.2vw,30px);font-weight:600}
+h2 {font-size:clamp(16px,1.4vw,22px);font-weight:600}
+#status {margin-left:auto;color:#00ff66;font-size:.86rem}
+button,input,select {font:inherit;border:1px solid #00ff66;padding:8px 10px;background:#000;color:#fff;min-width:0}
+button {cursor:pointer;background:#000;color:#fff;border-color:#00ff66}
+button:hover:not(:disabled) {background:#000;color:#00ff66}
+button:focus-visible,input:focus-visible,select:focus-visible {outline:3px solid rgba(0,255,102,.4);outline-offset:2px}
+button:disabled {background:#000;color:#555;border-color:#333;cursor:default}
+[hidden]{display:none!important}
+form {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 12px;border:1px solid #fff;padding:12px 16px}
+#settings input,#settings select {border-color:#fff}
+label,dt,small {color:#fff;font-size:.82rem}
+label {display:grid;gap:3px}
+main {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);min-height:0;gap:16px}
+section {padding:16px;background:#000;min-height:0;min-width:0}
+.map,.history {display:grid;grid-template-rows:auto minmax(0,1fr)}
+.guide {justify-content:space-between}
+.guide > div:last-child {display:flex;gap:12px}
+canvas {display:block;width:100%;height:100%;min-height:0;min-width:0}
+aside {min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px}
+dl {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+dd {font-size:clamp(16px,2vw,27px);font-variant-numeric:tabular-nums}
+@media(max-width:700px){body{font-size:14px;padding:16px;gap:12px}form{grid-template-columns:repeat(6,1fr);gap:8px 12px}label{grid-column:span 2}main{grid-template-columns:1fr;grid-template-rows:minmax(0,2.4fr) minmax(0,1fr);gap:12px}aside{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:1fr;gap:12px}dl{gap:8px}small,dt,label,#status{font-size:12px}.guide{gap:8px}header{gap:8px}}
+@media(max-height:520px){body{padding:8px;gap:8px}input,select,button{padding:6px 8px}section{padding:12px}dl{gap:8px}h1,h2{font-size:15px}}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LiDAR 2d</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><h1>LiDAR 2d</h1><span id="status" role="status">USB desconectado</span><button id="connect">Conectar USB</button></header>
+<main><section class="map"><div class="guide"><div><h2 id="instruction" aria-live="polite">Coloca el plato a −90°</h2><small id="detail">Paso 10° · Mediana de 5 muestras</small></div><div><button id="accept" disabled>Aceptar posición</button><button id="stop-measure" hidden disabled>Parar medida</button><button id="restart-auto" disabled>Reiniciar medida</button></div></div><canvas id="radar" role="img" aria-label="Mapa del entorno desde el eje del plato"></canvas></section>
+<aside><section class="history"><h2>Historial de medidas <small>60 s · mm</small></h2><canvas id="history" role="img" aria-label="Distancia medida en los últimos 60 segundos"></canvas></section>
+<section class="stats"><h2>Estadísticas</h2><dl><div><dt>Última</dt><dd id="latest">—</dd></div><div><dt>Mínima</dt><dd id="min">—</dd></div><div><dt>Máxima</dt><dd id="max">—</dd></div><div><dt>Medidas válidas</dt><dd id="count">0</dd></div></dl></section></aside></main>
+<form id="settings" aria-label="Configuración del barrido">
+<label>Modo<select id="mode"><option value="0">Manual</option><option value="1">Automático</option></select></label>
+<label>Inicio (°)<input id="start" type="number" min="-180" max="350" step="10" value="-90" required></label>
+<label>Final (°)<input id="end" type="number" min="-170" max="360" step="10" value="90" required></label>
+<label>Radio (mm)<input id="radius" type="number" min="0" max="5000" value="127" required></label>
+<label>Muestras por ángulo<input id="samples" type="number" min="1" max="31" value="5" required></label>
+<label>Umbral de detección (mm)<input id="threshold" type="number" min="1" max="2000" step="1" value="1300" required></label>
+</form>
+<script type="module" src="app.js"></script></body></html>
